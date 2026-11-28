@@ -3,596 +3,946 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ayush Saini — Software Developer</title>
-  <meta name="description" content="Ayush Saini — Frontend Developer, Competitive Programmer (900+ problems), B.Tech CSE @ ABES Engineering College. Building impactful software." />
+  <title>Ayush Saini — Frontend &amp; Software Developer</title>
+  <meta
+    name="description"
+    content="Official portfolio of Ayush Saini — Frontend Developer, Competitive Programmer (900+ DSA problems), and B.Tech CSE student at ABES Engineering College."
+  />
+  <meta property="og:title" content="Ayush Saini | Frontend & Software Developer" />
+  <meta
+    property="og:description"
+    content="B.Tech CSE @ ABES Engineering College. 900+ DSA problems solved. Frontend Developer at Thiranex EduTech LLP."
+  />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#08080a" />
+
+  <!-- Google Fonts: Bebas Neue, Syne, Caveat (handwritten), Inter, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@600;700&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Syne:wght@700;800;900&display=swap"
+    rel="stylesheet"
+  />
+
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- ═══════════════ NAVBAR ═══════════════ -->
+  <!-- Atmospheric Canvas Background -->
+  <canvas id="ambientCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Top Notification Bar -->
+  <div class="top-announcement">
+    <div class="container top-bar-flex">
+      <div class="top-tag">
+        <span class="pulse-dot"></span>
+        <span class="mono">FRONTEND DEVELOPER &bull; SOFTWARE ENGINEER</span>
+      </div>
+      <div class="top-status">
+        <span class="status-pill">AVAILABLE FOR SDE ROLES &amp; INTERNSHIPS</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header / Navigation -->
   <header class="navbar" id="navbar">
-    <div class="container nav-inner">
-      <a href="#hero" class="brand">
-        <span class="brand-bracket">{</span>
-        <span class="brand-name">AS</span>
-        <span class="brand-bracket">}</span>
+    <div class="container nav-container">
+      <a href="#hero" class="brand-logo" aria-label="Ayush Saini Home">
+        <span class="bracket">[</span><span class="brand-initials">AS</span><span class="bracket">]</span>
+        <span class="brand-sub">.DEV</span>
       </a>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
-        <span></span><span></span><span></span>
+
+      <button
+        class="menu-btn"
+        id="menuBtn"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
       </button>
-      <nav class="nav-links" id="navLinks">
-        <a href="#about">about</a>
-        <a href="#skills">skills</a>
-        <a href="#experience">experience</a>
-        <a href="#projects">projects</a>
-        <a href="#achievements">achievements</a>
-        <a href="#contact">contact</a>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="#hero" class="nav-link active">Home</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#overview" class="nav-link">Skills &amp; Process</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#achievements" class="nav-link">Achievements</a>
+        <a href="#contact" class="nav-link nav-link-highlight">Contact</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- ═══════════════ HERO ═══════════════ -->
-    <section class="hero" id="hero">
-      <canvas id="particleCanvas" class="particle-canvas" aria-hidden="true"></canvas>
-      <div class="container hero-grid">
-        <div class="hero-left">
-          <div class="hero-tag">
-            <span class="line-num">01</span>
-            <span class="code-comment">// welcome to my portfolio</span>
+    <!-- ═══════════════ HERO SECTION ═══════════════ -->
+    <section class="hero-section" id="hero">
+      <!-- Huge Backdrop Typography (Matching Reference) -->
+      <div class="giant-backdrop-text" aria-hidden="true">PORTFOLIO</div>
+
+      <div class="container hero-container">
+        <!-- Hero Left Info -->
+        <div class="hero-info-col">
+          <div class="hero-script-tag">
+            <span class="script-text">Hello, I'm</span>
           </div>
-          <h1 class="hero-title">
-            Hello, I'm<br/>
-            <span class="accent typing-wrapper">
-              <span class="typing-text" id="typingText"></span>
-              <span class="cursor">|</span>
-            </span>
+
+          <h1 class="hero-main-name">
+            AYUSH<br />
+            <span class="text-crimson">SAINI</span>
           </h1>
-          <p class="hero-role">
-            <span class="keyword">const</span> <span class="var-name">role</span> = <span class="string">"Frontend &amp; Software Developer"</span>;
-          </p>
-          <p class="hero-desc">
-            B.Tech CSE @ ABES Engineering College &bull; Frontend Developer @ Thiranex EduTech LLP &bull;
-            Building <span class="accent">interactive</span> web experiences and solving algorithmic challenges.
-          </p>
-          <div class="hero-stats">
-            <div class="stat-pill">
-              <span class="stat-val accent">900+</span>
-              <span class="stat-lbl">Problems Solved</span>
-            </div>
-            <div class="stat-pill">
-              <span class="stat-val accent">8.2</span>
-              <span class="stat-lbl">CGPA / 10.0</span>
-            </div>
-            <div class="stat-pill">
-              <span class="stat-val accent">50+</span>
-              <span class="stat-lbl">Contests</span>
-            </div>
-          </div>
-          <div class="hero-actions">
-            <a href="#contact" class="btn-primary">
-              <span class="btn-icon">&gt;_</span> Let's Connect
-            </a>
-            <a href="#projects" class="btn-secondary">View Projects &rarr;</a>
-          </div>
-        </div>
-        <div class="hero-right">
-          <div class="profile-frame">
-            <div class="profile-ring"></div>
-            <div class="profile-ring ring-2"></div>
-            <!-- REPLACE src with your actual photo -->
-            <img
-              src="profile.jpg"
-              alt="Ayush Saini"
-              class="profile-img"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-            />
-            <div class="profile-fallback" style="display:none;">AS</div>
-          </div>
-          <!-- Floating code card -->
-          <div class="float-card card-top">
-            <span class="fc-dot green"></span>
-            <span class="fc-label">Open to Opportunities</span>
-          </div>
-          <div class="float-card card-bottom">
-            <span class="fc-code">git commit -m "building the future"</span>
-          </div>
-        </div>
-      </div>
-      <!-- Scroll indicator -->
-      <div class="scroll-hint">
-        <div class="mouse"><div class="wheel"></div></div>
-        <span>scroll down</span>
-      </div>
-    </section>
 
-    <!-- ═══════════════ ABOUT ═══════════════ -->
-    <section class="section" id="about">
-      <div class="container about-grid">
-        <div class="about-terminal">
-          <div class="term-bar">
-            <span class="td red"></span>
-            <span class="td yellow"></span>
-            <span class="td green"></span>
-            <span class="term-title">ayush@portfolio:~</span>
+          <div class="hero-role-title">
+            <span>FRONTEND DEVELOPER &amp; SOFTWARE ENGINEER</span>
           </div>
-          <div class="term-body">
-            <p><span class="prompt">$</span> cat about.json</p>
-            <pre class="json-block">{
-  <span class="json-key">"name"</span>: <span class="json-str">"Ayush Saini"</span>,
-  <span class="json-key">"location"</span>: <span class="json-str">"Saharanpur &amp; Ghaziabad, UP, India"</span>,
-  <span class="json-key">"education"</span>: <span class="json-str">"B.Tech CSE @ ABES (2024-2028)"</span>,
-  <span class="json-key">"cgpa"</span>: <span class="json-num">8.2</span>,
-  <span class="json-key">"current_role"</span>: <span class="json-str">"Frontend Dev @ Thiranex EduTech"</span>,
-  <span class="json-key">"problems_solved"</span>: <span class="json-num">900</span>,
-  <span class="json-key">"interests"</span>: [
-    <span class="json-str">"Full-Stack Development"</span>,
-    <span class="json-str">"Competitive Programming"</span>,
-    <span class="json-str">"Cloud Computing"</span>,
-    <span class="json-str">"AI/ML"</span>
-  ]
-}</pre>
-            <p><span class="prompt">$</span> <span class="cursor-blink">_</span></p>
+
+          <p class="hero-bio">
+            B.Tech Computer Science student at <strong>ABES Engineering College</strong> and Frontend Developer at <strong>Thiranex EduTech LLP</strong>.
+            I design and build ultra-responsive, high-performance web applications backed by strong algorithmic foundations and clean engineering.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#contact" class="btn btn-crimson">
+              <span>Let's Work Together</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#projects" class="btn btn-outline">
+              <span>Explore Projects</span>
+            </a>
+          </div>
+
+          <div class="hero-location-badge">
+            <span class="badge-dot"></span>
+            <span>Saharanpur &amp; Ghaziabad, UP, India &bull; Open Worldwide</span>
           </div>
         </div>
-        <div class="about-text">
-          <div class="section-tag"><span class="line-num">02</span> <span class="code-comment">// about me</span></div>
-          <h2 class="section-heading">Who I <span class="accent">Am</span></h2>
-          <p>
-            Currently pursuing B.Tech in Computer Science &amp; Engineering at ABES Engineering College
-            (expected 2028), with certifications in Python Essentials, Amazon Cloud Foundations, and
-            Web Design &amp; Development supporting a strong technical foundation.
-          </p>
-          <p>
-            Recently contributed as a Frontend Developer at Thiranex EduTech LLP, applying skills in
-            C++, problem-solving, and loop engineering. Passionate about leveraging technical expertise
-            to develop innovative web solutions and dedicated to continuous learning in software
-            engineering and development.
-          </p>
-          <div class="about-links">
-            <a href="https://www.linkedin.com/in/ayushsainiii" target="_blank" rel="noopener noreferrer" class="social-link">
-              <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-              LinkedIn
-            </a>
-            <a href="https://github.com/ayushsaini781808-lab" target="_blank" rel="noopener noreferrer" class="social-link">
-              <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-              GitHub
-            </a>
-            <a href="mailto:ayushsaini781808@gmail.com" class="social-link">
-              <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-              Email
-            </a>
+
+        <!-- Hero Center: Circular Profile Showcase (With Reference Style Rings & Floating Cards) -->
+        <div class="hero-visual-col">
+          <div class="portrait-wrapper">
+            <div class="glow-orb"></div>
+            <div class="orbit-ring ring-outer"></div>
+            <div class="orbit-ring ring-middle"></div>
+            <div class="orbit-ring ring-inner"></div>
+
+            <div class="circle-avatar-container">
+              <img
+                src="profile.jpg"
+                alt="Ayush Saini - Frontend & Software Developer"
+                class="avatar-photo"
+                id="avatarPhoto"
+                onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='flex';"
+              />
+              <div class="avatar-fallback" id="avatarFallback">
+                <div class="fallback-gradient"></div>
+                <div class="fallback-initials">AS</div>
+                <span class="fallback-code">&lt;/ayush&gt;</span>
+              </div>
+            </div>
+
+            <!-- Floating Micro Badges -->
+            <div class="floating-badge badge-top-right">
+              <div class="spark-icon">&#10022;</div>
+              <div>
+                <strong>900+ DSA</strong>
+                <span>Problems Mastered</span>
+              </div>
+            </div>
+
+            <div class="floating-badge badge-bottom-left">
+              <span class="live-pulse"></span>
+              <div>
+                <strong>Thiranex EduTech</strong>
+                <span>Frontend Contributor</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Right Stats Column (Matching Reference Layout) -->
+        <div class="hero-metrics-col">
+          <div class="metric-card">
+            <div class="metric-number">900<span class="metric-plus">+</span></div>
+            <div class="metric-label">
+              <strong>DSA PROBLEMS</strong>
+              <span>LeetCode, CodeChef, HackerRank</span>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-number">8.2</div>
+            <div class="metric-label">
+              <strong>CGPA / 10.0</strong>
+              <span>ABES Engineering College</span>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-number">50<span class="metric-plus">+</span></div>
+            <div class="metric-label">
+              <strong>CONTESTS</strong>
+              <span>Competitive Programming</span>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-number">3<span class="metric-star">&#9733;</span></div>
+            <div class="metric-label">
+              <strong>HACKERRANK</strong>
+              <span>C, C++, &amp; Python Certified</span>
+            </div>
+          </div>
+
+          <div class="hero-quote-box">
+            <p>"Turning complex algorithmic logic into elegant, reliable digital experiences."</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ═══════════════ SKILLS ═══════════════ -->
-    <section class="section section-alt" id="skills">
+    <!-- ═══════════════ SELECTED PROJECTS ═══════════════ -->
+    <section class="section projects-section" id="projects">
       <div class="container">
-        <div class="section-tag center"><span class="line-num">03</span> <span class="code-comment">// my tech stack</span></div>
-        <h2 class="section-heading center"><span class="accent">Skills</span> &amp; Tools</h2>
-
-        <div class="skills-matrix">
-          <div class="skill-group">
-            <div class="sg-header">
-              <span class="sg-icon">{ }</span>
-              <h3>Languages</h3>
-            </div>
-            <div class="sg-items">
-              <div class="skill-bar"><span class="sb-name">C / C++ (STL)</span><div class="sb-track"><div class="sb-fill" style="width:90%"></div></div></div>
-              <div class="skill-bar"><span class="sb-name">JavaScript</span><div class="sb-track"><div class="sb-fill" style="width:85%"></div></div></div>
-              <div class="skill-bar"><span class="sb-name">Python</span><div class="sb-track"><div class="sb-fill" style="width:75%"></div></div></div>
-              <div class="skill-bar"><span class="sb-name">HTML5 / CSS3</span><div class="sb-track"><div class="sb-fill" style="width:92%"></div></div></div>
-            </div>
+        <!-- Section Header Bar (Matching Reference) -->
+        <div class="section-top-bar">
+          <div class="section-title-wrap">
+            <span class="section-mini-tag">// WORK PORTFOLIO</span>
+            <h2 class="section-heading">SELECTED PROJECTS</h2>
           </div>
-
-          <div class="skill-group">
-            <div class="sg-header">
-              <span class="sg-icon">&lt;/&gt;</span>
-              <h3>Web &amp; Backend</h3>
-            </div>
-            <div class="sg-items">
-              <div class="skill-bar"><span class="sb-name">React / Vite</span><div class="sb-track"><div class="sb-fill" style="width:80%"></div></div></div>
-              <div class="skill-bar"><span class="sb-name">Node.js / Express</span><div class="sb-track"><div class="sb-fill" style="width:78%"></div></div></div>
-              <div class="skill-bar"><span class="sb-name">REST APIs</span><div class="sb-track"><div class="sb-fill" style="width:82%"></div></div></div>
-              <div class="skill-bar"><span class="sb-name">Responsive Design</span><div class="sb-track"><div class="sb-fill" style="width:90%"></div></div></div>
-            </div>
-          </div>
-
-          <div class="skill-group">
-            <div class="sg-header">
-              <span class="sg-icon">&#9729;</span>
-              <h3>Cloud &amp; Tools</h3>
-            </div>
-            <div class="sg-items">
-              <div class="skill-bar"><span class="sb-name">AWS Cloud Foundations</span><div class="sb-track"><div class="sb-fill" style="width:65%"></div></div></div>
-              <div class="skill-bar"><span class="sb-name">Git / GitHub</span><div class="sb-track"><div class="sb-fill" style="width:85%"></div></div></div>
-              <div class="skill-bar"><span class="sb-name">n8n / Automation</span><div class="sb-track"><div class="sb-fill" style="width:60%"></div></div></div>
-              <div class="skill-bar"><span class="sb-name">VS Code / Antigravity</span><div class="sb-track"><div class="sb-fill" style="width:88%"></div></div></div>
-            </div>
-          </div>
-
-          <div class="skill-group">
-            <div class="sg-header">
-              <span class="sg-icon">&#10047;</span>
-              <h3>Core Competencies</h3>
-            </div>
-            <div class="sg-items">
-              <div class="skill-bar"><span class="sb-name">DSA / Competitive Programming</span><div class="sb-track"><div class="sb-fill" style="width:88%"></div></div></div>
-              <div class="skill-bar"><span class="sb-name">Problem Solving</span><div class="sb-track"><div class="sb-fill" style="width:92%"></div></div></div>
-              <div class="skill-bar"><span class="sb-name">AI/ML Fundamentals</span><div class="sb-track"><div class="sb-fill" style="width:55%"></div></div></div>
-              <div class="skill-bar"><span class="sb-name">Prompt &amp; Loop Engineering</span><div class="sb-track"><div class="sb-fill" style="width:70%"></div></div></div>
-            </div>
-          </div>
+          <a
+            href="https://github.com/ayushsaini781808-lab"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="view-all-link"
+          >
+            <span>VIEW ALL PROJECTS ON GITHUB</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
         </div>
-      </div>
-    </section>
 
-    <!-- ═══════════════ EXPERIENCE ═══════════════ -->
-    <section class="section" id="experience">
-      <div class="container">
-        <div class="section-tag"><span class="line-num">04</span> <span class="code-comment">// where I've worked &amp; learned</span></div>
-        <h2 class="section-heading">Experience &amp; <span class="accent">Education</span></h2>
-
-        <div class="timeline">
-          <!-- Experience Items -->
-          <div class="tl-item">
-            <div class="tl-dot"></div>
-            <div class="tl-content">
-              <div class="tl-header">
-                <div>
-                  <h3>Frontend Developer / Web Development Intern</h3>
-                  <p class="tl-org">Thiranex EduTech LLP &bull; Remote</p>
-                </div>
-                <span class="tl-date">Jun 2026 — Aug 2026</span>
-              </div>
-              <ul class="tl-bullets">
-                <li>Developed responsive web interfaces using HTML, CSS, and JavaScript, ensuring cross-browser compatibility.</li>
-                <li>Integrated REST APIs to build interactive and scalable web applications.</li>
-                <li>Collaborated with a 3-member team using Git for version control and code reviews.</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="tl-item">
-            <div class="tl-dot"></div>
-            <div class="tl-content">
-              <div class="tl-header">
-                <div>
-                  <h3>Campus Ambassador</h3>
-                  <p class="tl-org">Tata Imagination Challenge 2026 &mdash; Tata Group</p>
-                </div>
-                <span class="tl-date">2026 — Present</span>
-              </div>
-              <ul class="tl-bullets">
-                <li>Selected to promote the Tata Imagination Challenge 2026 across ABES Engineering College, driving student registrations and participation through campus outreach and official communication channels.</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="tl-item">
-            <div class="tl-dot"></div>
-            <div class="tl-content">
-              <div class="tl-header">
-                <div>
-                  <h3>Technical Community Member</h3>
-                  <p class="tl-org">ZenYukti Technical Community &bull; ABES Engineering College</p>
-                </div>
-                <span class="tl-date">Jun 2025 — Present</span>
-              </div>
-              <ul class="tl-bullets">
-                <li>Active member of a 100+ member technical community, participating in peer-learning sessions on emerging technologies.</li>
-              </ul>
-            </div>
-          </div>
-
-          <!-- Education -->
-          <div class="tl-divider"><span>Education</span></div>
-
-          <div class="tl-item">
-            <div class="tl-dot edu"></div>
-            <div class="tl-content">
-              <div class="tl-header">
-                <div>
-                  <h3>ABES Engineering College</h3>
-                  <p class="tl-org">B.Tech in Computer Science &amp; Engineering &bull; CGPA: 8.2/10.0</p>
-                </div>
-                <span class="tl-date">Aug 2024 — 2028</span>
-              </div>
-              <p class="tl-coursework">Coursework: Data Structures, Algorithms, Machine Learning Techniques, Database Management, Web Development, Cloud Computing</p>
-            </div>
-          </div>
-
-          <div class="tl-item">
-            <div class="tl-dot edu"></div>
-            <div class="tl-content">
-              <div class="tl-header">
-                <div>
-                  <h3>Jai Hind Public School (CBSE)</h3>
-                  <p class="tl-org">Intermediate (Class XII) &bull; Percentage: 74.8% &bull; Saharanpur, UP</p>
-                </div>
-                <span class="tl-date">2024</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════════ PROJECTS ═══════════════ -->
-    <section class="section section-alt" id="projects">
-      <div class="container">
-        <div class="section-tag center"><span class="line-num">05</span> <span class="code-comment">// things I've built</span></div>
-        <h2 class="section-heading center">Featured <span class="accent">Projects</span></h2>
-
+        <!-- Project Cards Grid -->
         <div class="projects-grid">
-          <!-- StockSense -->
-          <article class="project-card" data-project="stocksense">
-            <div class="pc-preview stocksense-bg">
-              <div class="pc-top-bar">
-                <div class="pc-dots"><span></span><span></span><span></span></div>
-                <span class="pc-url">stocksense.app</span>
+          <!-- Project 01: StockSense -->
+          <article class="project-box">
+            <div class="project-preview-frame">
+              <div class="preview-browser-bar">
+                <div class="window-dots"><span></span><span></span><span></span></div>
+                <div class="window-url">stocksense.fintech/live-quotes</div>
+                <div class="window-tag">FULL-STACK</div>
               </div>
-              <div class="pc-mock-content">
-                <div class="mock-chart">
-                  <div class="chart-bar" style="--h:45%"></div>
-                  <div class="chart-bar" style="--h:68%"></div>
-                  <div class="chart-bar" style="--h:55%"></div>
-                  <div class="chart-bar" style="--h:85%"></div>
-                  <div class="chart-bar" style="--h:72%"></div>
-                  <div class="chart-bar" style="--h:92%"></div>
-                  <div class="chart-bar" style="--h:78%"></div>
+              <div class="preview-screen fintech-theme">
+                <div class="mock-ui-header">
+                  <span class="mock-ui-badge">NSE &bull; BSE REALTIME</span>
+                  <div class="mock-ticker-strip">
+                    <span class="ticker green">NIFTY 50 +1.24%</span>
+                    <span class="ticker green">SENSEX +0.98%</span>
+                    <span class="ticker green">BANK NIFTY +1.41%</span>
+                  </div>
                 </div>
-                <div class="mock-indices">
-                  <span>NIFTY <em class="up">+1.24%</em></span>
-                  <span>SENSEX <em class="up">+0.98%</em></span>
+                <div class="mock-chart-visual">
+                  <div class="bar-col" style="--val: 45%;"></div>
+                  <div class="bar-col" style="--val: 70%;"></div>
+                  <div class="bar-col" style="--val: 58%;"></div>
+                  <div class="bar-col" style="--val: 88%;"></div>
+                  <div class="bar-col" style="--val: 64%;"></div>
+                  <div class="bar-col" style="--val: 94%;"></div>
+                  <div class="bar-col" style="--val: 82%;"></div>
+                </div>
+                <div class="mock-horizons">
+                  <span>1D</span><span>5D</span><span>1M</span><span class="active">1Y TARGETS</span>
                 </div>
               </div>
             </div>
-            <div class="pc-body">
-              <div class="pc-header-row">
-                <h3>StockSense</h3>
-                <span class="pc-year">2026</span>
+
+            <div class="project-meta-row">
+              <div class="project-num">01</div>
+              <div class="project-title-area">
+                <h3 class="project-name">STOCKSENSE</h3>
+                <p class="project-category">INDIAN STOCK PRICE PREDICTOR &amp; DASHBOARD</p>
               </div>
-              <p class="pc-desc">Full-stack Indian stock market dashboard with live NSE/BSE price targets, confidence scores across 4 horizons, NIFTY 50/SENSEX tracking &amp; IPO Hub.</p>
-              <div class="pc-tech">
-                <span>JavaScript</span><span>Node.js</span><span>Express</span><span>Alpha Vantage API</span>
-              </div>
-              <div class="pc-links">
-                <a href="https://github.com/ayushsaini781808-lab" target="_blank" rel="noopener noreferrer" class="pc-link">
-                  <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-                  Source Code
+              <div class="project-arrow-btn">
+                <a
+                  href="https://github.com/ayushsaini781808-lab"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="action-icon-link"
+                  aria-label="View StockSense on GitHub"
+                >
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </a>
-                <a href="https://ayushsaini781808-lab.github.io/PORTFOLIO/" target="_blank" rel="noopener noreferrer" class="pc-link">
-                  <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M14 3v2H3.98L14 15.01V12h2v7H9v-2h4.01L3 6.99V10H1V3h13z"/></svg>
-                  Live Demo
-                </a>
               </div>
+            </div>
+
+            <p class="project-summary">
+              Full-stack stock market analytics platform displaying price targets with confidence scores across 4 time horizons. Integrated Alpha Vantage API with fallback quote feeds, IPO Hub, and live index monitoring.
+            </p>
+
+            <div class="project-tags-list">
+              <span>JavaScript</span>
+              <span>Node.js</span>
+              <span>Express</span>
+              <span>Alpha Vantage API</span>
+              <span>FinTech</span>
+            </div>
+
+            <div class="project-links-footer">
+              <a href="https://github.com/ayushsaini781808-lab" target="_blank" rel="noopener noreferrer" class="link-btn">
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                <span>GitHub Repository</span>
+              </a>
+              <a href="https://ayushsaini781808-lab.github.io/PORTFOLIO/" target="_blank" rel="noopener noreferrer" class="link-btn live">
+                <span>Live View &rarr;</span>
+              </a>
             </div>
           </article>
 
-          <!-- SuryaUrja -->
-          <article class="project-card" data-project="suryaurja">
-            <div class="pc-preview suryaurja-bg">
-              <div class="pc-top-bar">
-                <div class="pc-dots"><span></span><span></span><span></span></div>
-                <span class="pc-url">suryaurja.dev</span>
+          <!-- Project 02: SuryaUrja -->
+          <article class="project-box">
+            <div class="project-preview-frame">
+              <div class="preview-browser-bar">
+                <div class="window-dots"><span></span><span></span><span></span></div>
+                <div class="window-url">suryaurja.cleanenergy/forecast</div>
+                <div class="window-tag">REACT &bull; VITE</div>
               </div>
-              <div class="pc-mock-content">
-                <div class="solar-visual">
-                  <div class="sun-core"></div>
-                  <div class="sun-rays"></div>
+              <div class="preview-screen solar-theme">
+                <div class="solar-graphic-wrap">
+                  <div class="sun-halo"></div>
+                  <div class="sun-orb"></div>
                 </div>
-                <div class="solar-stat-row">
-                  <div><strong>94.2%</strong><small>Grid Yield</small></div>
-                  <div><strong>12.4 kW</strong><small>Output</small></div>
-                </div>
-              </div>
-            </div>
-            <div class="pc-body">
-              <div class="pc-header-row">
-                <h3>SuryaUrja</h3>
-                <span class="pc-year">2025</span>
-              </div>
-              <p class="pc-desc">React &amp; Vite solar energy forecasting platform with responsive dashboard, served through Node.js dev server with npm script automation.</p>
-              <div class="pc-tech">
-                <span>React</span><span>Vite</span><span>Node.js</span>
-              </div>
-              <div class="pc-links">
-                <a href="https://github.com/ayushsaini781808-lab" target="_blank" rel="noopener noreferrer" class="pc-link">
-                  <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-                  Source Code
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Weather Dashboard -->
-          <article class="project-card" data-project="weather">
-            <div class="pc-preview weather-bg">
-              <div class="pc-top-bar">
-                <div class="pc-dots"><span></span><span></span><span></span></div>
-                <span class="pc-url">weather-dashboard</span>
-              </div>
-              <div class="pc-mock-content">
-                <div class="weather-mock">
-                  <span class="temp-display">28°C</span>
-                  <div class="weather-details">
-                    <span>&#9729; Partly Cloudy</span>
-                    <span>Humidity: 52%</span>
-                    <span>Wind: 12 km/h</span>
+                <div class="solar-kpis">
+                  <div class="kpi-block">
+                    <span class="kpi-val">94.2%</span>
+                    <span class="kpi-label">GRID EFFICIENCY</span>
+                  </div>
+                  <div class="kpi-block">
+                    <span class="kpi-val">12.8 kW</span>
+                    <span class="kpi-label">SOLAR YIELD</span>
                   </div>
                 </div>
               </div>
             </div>
-            <div class="pc-body">
-              <div class="pc-header-row">
-                <h3>Weather Dashboard</h3>
-                <span class="pc-year">2024</span>
+
+            <div class="project-meta-row">
+              <div class="project-num">02</div>
+              <div class="project-title-area">
+                <h3 class="project-name">SURYAURJA</h3>
+                <p class="project-category">SOLAR ENERGY FORECAST PLATFORM</p>
               </div>
-              <p class="pc-desc">Real-time weather dashboard for 14+ Indian cities via OpenWeatherMap API with async fetch, error handling, and responsive card-based UI with CSS Flexbox.</p>
-              <div class="pc-tech">
-                <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>OpenWeatherMap API</span>
-              </div>
-              <div class="pc-links">
-                <a href="https://github.com/ayushsaini781808-lab/Weather-Dashboard" target="_blank" rel="noopener noreferrer" class="pc-link">
-                  <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-                  Source Code
+              <div class="project-arrow-btn">
+                <a
+                  href="https://github.com/ayushsaini781808-lab"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="action-icon-link"
+                  aria-label="View SuryaUrja on GitHub"
+                >
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </a>
               </div>
             </div>
+
+            <p class="project-summary">
+              Modern React and Vite application for solar power yield forecasting. Serviced through a Node.js development server with streamlined npm script lifecycle automation (dev, build, start).
+            </p>
+
+            <div class="project-tags-list">
+              <span>React</span>
+              <span>Vite</span>
+              <span>Node.js</span>
+              <span>CleanTech</span>
+              <span>Responsive UI</span>
+            </div>
+
+            <div class="project-links-footer">
+              <a href="https://github.com/ayushsaini781808-lab" target="_blank" rel="noopener noreferrer" class="link-btn">
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                <span>GitHub Repository</span>
+              </a>
+            </div>
           </article>
 
-          <!-- Hackathons -->
-          <article class="project-card" data-project="hackathons">
-            <div class="pc-preview hackathon-bg">
-              <div class="pc-top-bar">
-                <div class="pc-dots"><span></span><span></span><span></span></div>
-                <span class="pc-url">hackathons</span>
+          <!-- Project 03: Weather Dashboard -->
+          <article class="project-box">
+            <div class="project-preview-frame">
+              <div class="preview-browser-bar">
+                <div class="window-dots"><span></span><span></span><span></span></div>
+                <div class="window-url">weather.app/cities/india</div>
+                <div class="window-tag">API &bull; FETCH</div>
               </div>
-              <div class="pc-mock-content">
-                <div class="hack-visual">
-                  <span class="hack-emoji">🏆</span>
-                  <div class="hack-stats">
-                    <div><strong>500+</strong><small>Global Participants</small></div>
-                    <div><strong>24hr</strong><small>Build Sprint</small></div>
+              <div class="preview-screen weather-theme">
+                <div class="weather-temp-hero">
+                  <span class="temp-val">28&deg;C</span>
+                  <div class="temp-sub">
+                    <strong>Partly Cloudy</strong>
+                    <span>Saharanpur / Delhi NCR</span>
+                  </div>
+                </div>
+                <div class="weather-stats-row">
+                  <div><span>Humidity</span><strong>52%</strong></div>
+                  <div><span>Wind</span><strong>12 km/h</strong></div>
+                  <div><span>Cities</span><strong>14+ Live</strong></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-meta-row">
+              <div class="project-num">03</div>
+              <div class="project-title-area">
+                <h3 class="project-name">WEATHER DASHBOARD</h3>
+                <p class="project-category">14+ CITIES REAL-TIME WEATHER RADAR</p>
+              </div>
+              <div class="project-arrow-btn">
+                <a
+                  href="https://github.com/ayushsaini781808-lab/Weather-Dashboard"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="action-icon-link"
+                  aria-label="View Weather Dashboard on GitHub"
+                >
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+              </div>
+            </div>
+
+            <p class="project-summary">
+              Real-time weather tracking dashboard for 14+ Indian cities via OpenWeatherMap API. Engineered with asynchronous Fetch API calls, graceful error state handling, and a responsive flexbox card interface.
+            </p>
+
+            <div class="project-tags-list">
+              <span>HTML5</span>
+              <span>CSS3 Flexbox</span>
+              <span>JavaScript</span>
+              <span>OpenWeatherMap API</span>
+            </div>
+
+            <div class="project-links-footer">
+              <a href="https://github.com/ayushsaini781808-lab/Weather-Dashboard" target="_blank" rel="noopener noreferrer" class="link-btn">
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                <span>GitHub Repository</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 04: Hackathon AI Prototypes -->
+          <article class="project-box">
+            <div class="project-preview-frame">
+              <div class="preview-browser-bar">
+                <div class="window-dots"><span></span><span></span><span></span></div>
+                <div class="window-url">hackathons.ai/hackagent-hcl</div>
+                <div class="window-tag">AI &bull; PROTOTYPE</div>
+              </div>
+              <div class="preview-screen hack-theme">
+                <div class="hack-badge-row">
+                  <span class="hack-ribbon">&#127942; HACKAGENTAIX &amp; HCL GUVI</span>
+                </div>
+                <div class="hack-metrics-grid">
+                  <div class="hm-item">
+                    <strong>500+</strong>
+                    <span>Global Devs</span>
+                  </div>
+                  <div class="hm-item">
+                    <strong>24-Hr</strong>
+                    <span>Sprint Build</span>
+                  </div>
+                  <div class="hm-item">
+                    <strong>4-Dev</strong>
+                    <span>Team Lead</span>
                   </div>
                 </div>
               </div>
             </div>
-            <div class="pc-body">
-              <div class="pc-header-row">
-                <h3>Hackathon Prototypes</h3>
-                <span class="pc-year">2025–26</span>
+
+            <div class="project-meta-row">
+              <div class="project-num">04</div>
+              <div class="project-title-area">
+                <h3 class="project-name">GLOBAL AI HACKATHONS</h3>
+                <p class="project-category">HACKAGENTAIX &amp; HCL GUVI 24-HR BUILDS</p>
               </div>
-              <p class="pc-desc">AI-based prototype at HackAgentAIx (500+ participants global AI hackathon) and working solution at HCL GUVI Hackathon within 24-hour time limit in a 4-member team.</p>
-              <div class="pc-tech">
-                <span>AI Prototyping</span><span>Team Collaboration</span><span>Rapid Delivery</span>
-              </div>
-              <div class="pc-links">
-                <a href="https://github.com/ayushsaini781808-lab" target="_blank" rel="noopener noreferrer" class="pc-link">
-                  <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-                  GitHub Profile
+              <div class="project-arrow-btn">
+                <a
+                  href="https://github.com/ayushsaini781808-lab"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="action-icon-link"
+                  aria-label="View Hackathon Projects on GitHub"
+                >
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </a>
               </div>
+            </div>
+
+            <p class="project-summary">
+              Collaborated in 4-member agile sprints building an AI-based prototype at HackAgentAIx with 500+ global participants, plus delivered a functional 24-hour web solution at the HCL GUVI Hackathon.
+            </p>
+
+            <div class="project-tags-list">
+              <span>AI Prototyping</span>
+              <span>Team Collaboration</span>
+              <span>Rapid Prototyping</span>
+              <span>Git Workflows</span>
+            </div>
+
+            <div class="project-links-footer">
+              <a href="https://github.com/ayushsaini781808-lab" target="_blank" rel="noopener noreferrer" class="link-btn">
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                <span>GitHub Profile</span>
+              </a>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ═══════════════ ACHIEVEMENTS ═══════════════ -->
-    <section class="section" id="achievements">
+    <!-- ═══════════════ BENTO: EDUCATION, PROCESS & QUOTE (EXACT REFERENCE 3-COLUMN) ═══════════════ -->
+    <section class="section overview-section" id="overview">
       <div class="container">
-        <div class="section-tag"><span class="line-num">06</span> <span class="code-comment">// achievements &amp; certifications</span></div>
-        <h2 class="section-heading">Achievements &amp; <span class="accent">Certifications</span></h2>
+        <div class="bento-3col-grid">
+          <!-- Column 1: EDUCATION & SKILLS -->
+          <div class="bento-card bento-col-left">
+            <h3 class="bento-heading">EDUCATION &amp; SKILLS</h3>
 
-        <div class="ach-grid">
-          <!-- Achievement Stats -->
-          <div class="ach-stats">
-            <div class="ach-stat-card">
-              <div class="asc-num accent">900+</div>
-              <div class="asc-label">Problems Solved<br/><small>LeetCode, CodeChef &amp; HackerRank</small></div>
+            <div class="bento-sub-block">
+              <span class="sub-block-title">EDUCATION</span>
+
+              <div class="edu-entry">
+                <div class="entry-header">
+                  <h4>B.Tech in Computer Science &amp; Engineering</h4>
+                  <span class="entry-year">2024 &ndash; 2028</span>
+                </div>
+                <p class="entry-sub">ABES Engineering College &bull; CGPA: 8.2 / 10.0</p>
+                <p class="entry-notes">
+                  Relevant Coursework: Data Structures, Algorithms, Machine Learning Techniques, Database Management, Web Development, Cloud Computing.
+                </p>
+              </div>
+
+              <div class="edu-entry">
+                <div class="entry-header">
+                  <h4>Intermediate (Class XII) &bull; CBSE</h4>
+                  <span class="entry-year">2024</span>
+                </div>
+                <p class="entry-sub">Jai Hind Public School, Saharanpur &bull; 74.8%</p>
+              </div>
             </div>
-            <div class="ach-stat-card">
-              <div class="asc-num accent">3-Star</div>
-              <div class="asc-label">HackerRank Ratings<br/><small>in C, C++ &amp; Python</small></div>
-            </div>
-            <div class="ach-stat-card">
-              <div class="asc-num accent">50+</div>
-              <div class="asc-label">CP Contests<br/><small>Competed &amp; Ranked</small></div>
-            </div>
-            <div class="ach-stat-card">
-              <div class="asc-num accent">500+</div>
-              <div class="asc-label">Global Hackathon<br/><small>HackAgentAIx Participants</small></div>
+
+            <div class="bento-sub-block">
+              <span class="sub-block-title">TECHNICAL SKILLS</span>
+              <div class="skills-pill-cloud">
+                <span class="skill-pill highlight">C++ (STL)</span>
+                <span class="skill-pill highlight">Problem Solving</span>
+                <span class="skill-pill">JavaScript</span>
+                <span class="skill-pill">React</span>
+                <span class="skill-pill">Vite</span>
+                <span class="skill-pill">Node.js</span>
+                <span class="skill-pill">Express</span>
+                <span class="skill-pill">Python</span>
+                <span class="skill-pill">AWS Cloud</span>
+                <span class="skill-pill">REST APIs</span>
+                <span class="skill-pill">HTML5 / CSS3</span>
+                <span class="skill-pill">Git / GitHub</span>
+                <span class="skill-pill">VS Code</span>
+                <span class="skill-pill">Antigravity</span>
+                <span class="skill-pill">n8n</span>
+                <span class="skill-pill">AIML</span>
+                <span class="skill-pill">Loop Engineering</span>
+                <span class="skill-pill">Prompt Engineering</span>
+              </div>
             </div>
           </div>
 
-          <!-- Certifications -->
-          <div class="cert-list">
-            <h3>Verified Certifications</h3>
-            <div class="cert-scroll">
-              <div class="cert-item"><span class="cert-org">AWS</span><span class="cert-name">Academy Cloud Foundations</span></div>
-              <div class="cert-item"><span class="cert-org">TCS iON</span><span class="cert-name">Career Edge — Generative AI Essentials (2026)</span></div>
-              <div class="cert-item"><span class="cert-org">Cisco</span><span class="cert-name">Python Essentials / Programming Using Python</span></div>
-              <div class="cert-item"><span class="cert-org">NSDC</span><span class="cert-name">Web Design &amp; Development</span></div>
-              <div class="cert-item"><span class="cert-org">HackerRank</span><span class="cert-name">Java &amp; Python Verified Skills</span></div>
-              <div class="cert-item"><span class="cert-org">HP LIFE</span><span class="cert-name">Data Science &amp; Analytics</span></div>
-              <div class="cert-item"><span class="cert-org">Saylor</span><span class="cert-name">C++ &amp; C++ STL</span></div>
-              <div class="cert-item"><span class="cert-org">HCL GUVI</span><span class="cert-name">Mission Upskill &amp; 24-Hr Hackathon</span></div>
-              <div class="cert-item"><span class="cert-org">IT Career</span><span class="cert-name">Business Skills for IT Professionals</span></div>
+          <!-- Column 2: WORK PROCESS (Vertical Numbered Tree 01-05 Matching Reference) -->
+          <div class="bento-card bento-col-middle">
+            <h3 class="bento-heading">WORK PROCESS</h3>
+
+            <div class="process-tree">
+              <!-- Step 01 -->
+              <div class="process-step">
+                <div class="step-num">01</div>
+                <div class="step-node"><span class="node-icon">&#128269;</span></div>
+                <div class="step-content">
+                  <h4>DISCOVER &amp; ANALYZE</h4>
+                  <p>Understanding problem constraints, time/space complexity, edge cases, and user requirements.</p>
+                </div>
+              </div>
+
+              <!-- Step 02 -->
+              <div class="process-step">
+                <div class="step-num">02</div>
+                <div class="step-node"><span class="node-icon">&#128161;</span></div>
+                <div class="step-content">
+                  <h4>SYSTEM ARCHITECTURE</h4>
+                  <p>Designing modular component structures, state models, schema definitions, and REST endpoints.</p>
+                </div>
+              </div>
+
+              <!-- Step 03 -->
+              <div class="process-step">
+                <div class="step-num">03</div>
+                <div class="step-node"><span class="node-icon">&#9998;</span></div>
+                <div class="step-content">
+                  <h4>RAPID PROTOTYPING</h4>
+                  <p>Writing clean, semantic code with responsive layouts, modern design tokens, and smooth interactions.</p>
+                </div>
+              </div>
+
+              <!-- Step 04 -->
+              <div class="process-step">
+                <div class="step-num">04</div>
+                <div class="step-node"><span class="node-icon">&lt;/&gt;</span></div>
+                <div class="step-content">
+                  <h4>OPTIMIZE &amp; TEST</h4>
+                  <p>Benchmarking execution speed, API error handling, cross-browser consistency, and responsive reflows.</p>
+                </div>
+              </div>
+
+              <!-- Step 05 -->
+              <div class="process-step">
+                <div class="step-num">05</div>
+                <div class="step-node"><span class="node-icon">&#10148;</span></div>
+                <div class="step-content">
+                  <h4>DEPLOY &amp; SCALE</h4>
+                  <p>Version control via Git, hosting pipelines, continuous iteration, and monitoring production builds.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 3: CRIMSON QUOTE & PERSONAL BRAND CARD (Matching Reference) -->
+          <div class="bento-card bento-col-right crimson-quote-card">
+            <div class="quote-mark">&ldquo;</div>
+            <p class="quote-text">
+              Good engineering is not just making things run &mdash; it's crafting scalable logic that feels effortless and empowers users.
+            </p>
+            <div class="quote-signature-wrap">
+              <span class="quote-signature">Ayush Saini</span>
+              <span class="signature-role">Frontend &amp; Software Developer</span>
+            </div>
+
+            <div class="quote-card-footer">
+              <span class="quote-footer-lead">LET'S CREATE SOMETHING IMPACTFUL TOGETHER.</span>
+              <div class="red-sparkle-icon">&#10022;</div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ═══════════════ CONTACT ═══════════════ -->
-    <section class="section section-alt" id="contact">
-      <div class="container contact-layout">
-        <div class="contact-left">
-          <div class="section-tag"><span class="line-num">07</span> <span class="code-comment">// let's connect</span></div>
-          <h2 class="section-heading">Let's talk about<br/>your <span class="accent">project</span></h2>
-          <p class="contact-sub">
-            Based in Saharanpur &amp; Ghaziabad, Uttar Pradesh, India.
-            Available for Frontend, Full-Stack &amp; Software Engineering roles.
-          </p>
-        </div>
-        <div class="contact-right">
-          <div class="contact-cards">
-            <a href="mailto:ayushsaini781808@gmail.com" class="contact-card">
-              <span class="cc-icon">✉</span>
-              <span class="cc-label">Email</span>
-              <span class="cc-val">ayushsaini781808@gmail.com</span>
-            </a>
-            <a href="tel:+917818080863" class="contact-card">
-              <span class="cc-icon">☎</span>
-              <span class="cc-label">Phone</span>
-              <span class="cc-val">+91 7818080863</span>
-            </a>
-            <a href="https://www.linkedin.com/in/ayushsainiii" target="_blank" rel="noopener noreferrer" class="contact-card">
-              <span class="cc-icon">in</span>
-              <span class="cc-label">LinkedIn</span>
-              <span class="cc-val">linkedin.com/in/ayushsainiii</span>
-            </a>
-            <a href="https://github.com/ayushsaini781808-lab" target="_blank" rel="noopener noreferrer" class="contact-card">
-              <span class="cc-icon">&lt;/&gt;</span>
-              <span class="cc-label">GitHub</span>
-              <span class="cc-val">github.com/ayushsaini781808-lab</span>
-            </a>
+    <!-- ═══════════════ EXPERIENCE & CERTIFICATIONS ═══════════════ -->
+    <section class="section exp-cert-section" id="experience">
+      <div class="container">
+        <div class="section-top-bar">
+          <div class="section-title-wrap">
+            <span class="section-mini-tag">// INDUSTRY TRACK RECORD</span>
+            <h2 class="section-heading">EXPERIENCE &amp; CERTIFICATIONS</h2>
           </div>
-          <div class="contact-cta">
-            <a href="mailto:ayushsaini781808@gmail.com" class="btn-primary btn-lg">
-              <span class="btn-icon">&gt;_</span> Contact Me
-            </a>
-            <button type="button" class="btn-secondary copy-btn" id="copyEmailBtn" data-email="ayushsaini781808@gmail.com">
-              Copy Email
-            </button>
+        </div>
+
+        <div class="exp-cert-grid">
+          <!-- Left: Experience Timeline -->
+          <div class="exp-col">
+            <h3 class="subsection-title">WORK &amp; LEADERSHIP EXPERIENCE</h3>
+
+            <div class="experience-list">
+              <!-- Job 1 -->
+              <div class="exp-card">
+                <div class="exp-card-header">
+                  <div>
+                    <h4 class="exp-role">Frontend Developer / Web Development Intern</h4>
+                    <p class="exp-company">Thiranex EduTech LLP &bull; Remote</p>
+                  </div>
+                  <span class="exp-duration">Jun 2026 &ndash; Aug 2026</span>
+                </div>
+                <ul class="exp-bullets">
+                  <li>Developed responsive web interfaces using HTML, CSS, and JavaScript, ensuring cross-browser compatibility and smooth interactions.</li>
+                  <li>Integrated REST APIs to build interactive, data-driven, and scalable web application components.</li>
+                  <li>Collaborated closely within a 3-member agile team utilizing Git for clean version control, branches, and structured code reviews.</li>
+                </ul>
+              </div>
+
+              <!-- Job 2 -->
+              <div class="exp-card">
+                <div class="exp-card-header">
+                  <div>
+                    <h4 class="exp-role">Campus Ambassador &mdash; Tata Imagination Challenge 2026</h4>
+                    <p class="exp-company">Tata Group</p>
+                  </div>
+                  <span class="exp-duration">2026 &ndash; Present</span>
+                </div>
+                <ul class="exp-bullets">
+                  <li>Selected as official Campus Ambassador to spearhead the Tata Imagination Challenge 2026 across ABES Engineering College.</li>
+                  <li>Drove student registrations, awareness workshops, and coordinated communications between college chapters and the Tata team.</li>
+                </ul>
+              </div>
+
+              <!-- Job 3 -->
+              <div class="exp-card">
+                <div class="exp-card-header">
+                  <div>
+                    <h4 class="exp-role">Active Member &mdash; ZenYukti Technical Community</h4>
+                    <p class="exp-company">ABES Engineering College</p>
+                  </div>
+                  <span class="exp-duration">Jun 2025 &ndash; Present</span>
+                </div>
+                <ul class="exp-bullets">
+                  <li>Active member of a 100+ engineer technical peer group participating in tech sessions, algorithm meetups, and open-source explorations.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Verified Certifications List -->
+          <div class="cert-col">
+            <h3 class="subsection-title">VERIFIED CREDENTIALS</h3>
+
+            <div class="cert-cards-stack">
+              <div class="credential-item">
+                <span class="cred-badge">AWS</span>
+                <div class="cred-info">
+                  <strong>AWS Academy Cloud Foundations</strong>
+                  <span>Amazon Web Services &bull; Cloud Infrastructure</span>
+                </div>
+              </div>
+
+              <div class="credential-item">
+                <span class="cred-badge">TCS iON</span>
+                <div class="cred-info">
+                  <strong>Career Edge &ndash; Generative AI Essentials (2026)</strong>
+                  <span>TCS iON &bull; GenAI Principles &amp; Applications</span>
+                </div>
+              </div>
+
+              <div class="credential-item">
+                <span class="cred-badge">CISCO</span>
+                <div class="cred-info">
+                  <strong>Python Essentials / Programming Using Python</strong>
+                  <span>Cisco Networking Academy</span>
+                </div>
+              </div>
+
+              <div class="credential-item">
+                <span class="cred-badge">NSDC</span>
+                <div class="cred-info">
+                  <strong>Web Design &amp; Development</strong>
+                  <span>National Skill Development Corporation</span>
+                </div>
+              </div>
+
+              <div class="credential-item">
+                <span class="cred-badge">HACKERRANK</span>
+                <div class="cred-info">
+                  <strong>Java &amp; Python Verified Skills &bull; 3-Star Ratings</strong>
+                  <span>HackerRank Skills Verification</span>
+                </div>
+              </div>
+
+              <div class="credential-item">
+                <span class="cred-badge">HP LIFE</span>
+                <div class="cred-info">
+                  <strong>Data Science &amp; Analytics</strong>
+                  <span>HP LIFE Global Credential</span>
+                </div>
+              </div>
+
+              <div class="credential-item">
+                <span class="cred-badge">SAYLOR</span>
+                <div class="cred-info">
+                  <strong>C++ &amp; C++ Standard Template Library (STL)</strong>
+                  <span>Saylor Academy</span>
+                </div>
+              </div>
+
+              <div class="credential-item">
+                <span class="cred-badge">HCL GUVI</span>
+                <div class="cred-info">
+                  <strong>Mission Upskill &amp; 24-Hr Hackathon Sprint</strong>
+                  <span>HCL GUVI Technical Program</span>
+                </div>
+              </div>
+
+              <div class="credential-item">
+                <span class="cred-badge">PROFESSIONAL</span>
+                <div class="cred-info">
+                  <strong>Business Skills for IT Professionals</strong>
+                  <span>Professional Communication &amp; Teamwork</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ ACHIEVEMENTS BANNER ═══════════════ -->
+    <section class="section achievements-banner-section" id="achievements">
+      <div class="container">
+        <div class="ach-strip">
+          <div class="strip-item">
+            <span class="strip-big-num">900<span class="accent-plus">+</span></span>
+            <span class="strip-desc">Coding Problems Solved Across LeetCode, CodeChef &amp; HackerRank</span>
+          </div>
+          <div class="strip-divider"></div>
+          <div class="strip-item">
+            <span class="strip-big-num">3<span class="accent-star">&#9733;</span></span>
+            <span class="strip-desc">Star Ratings in C, C++, and Python on HackerRank</span>
+          </div>
+          <div class="strip-divider"></div>
+          <div class="strip-item">
+            <span class="strip-big-num">50<span class="accent-plus">+</span></span>
+            <span class="strip-desc">Competitive Programming Contests Successfully Competed</span>
+          </div>
+          <div class="strip-divider"></div>
+          <div class="strip-item">
+            <span class="strip-big-num">500<span class="accent-plus">+</span></span>
+            <span class="strip-desc">Participants in HackAgentAIx Global AI Hackathon</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ CONTACT: LET'S WORK TOGETHER (MATCHING REFERENCE BOTTOM LAYOUT) ═══════════════ -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="contact-card-surface">
+          <div class="contact-grid">
+            <!-- Left Headline Area -->
+            <div class="contact-left-area">
+              <span class="section-mini-tag">// GET IN TOUCH</span>
+              <h2 class="contact-main-heading">
+                LET'S WORK<br />
+                <span class="text-crimson">TOGETHER</span>
+              </h2>
+              <p class="contact-subtext">
+                I'm currently open for new engineering roles, internships, and ambitious freelance projects. Let's create something extraordinary that drives real results.
+              </p>
+
+              <div class="contact-status-chip">
+                <span class="pulse-circle"></span>
+                <span>AVAILABLE FOR SDE / FRONTEND ROLES</span>
+              </div>
+            </div>
+
+            <!-- Center Channels List (Matching Reference Icons) -->
+            <div class="contact-channels-area">
+              <!-- Email -->
+              <a href="mailto:ayushsaini781808@gmail.com" class="channel-row">
+                <div class="channel-icon">&#9993;</div>
+                <div class="channel-text">
+                  <span class="channel-label">EMAIL ADDRESS</span>
+                  <span class="channel-value">ayushsaini781808@gmail.com</span>
+                </div>
+              </a>
+
+              <!-- LinkedIn (Verified URL) -->
+              <a
+                href="https://www.linkedin.com/in/ayushsainiii/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="channel-row"
+              >
+                <div class="channel-icon">&#128279;</div>
+                <div class="channel-text">
+                  <span class="channel-label">LINKEDIN PROFILE</span>
+                  <span class="channel-value">linkedin.com/in/ayushsainiii/</span>
+                </div>
+              </a>
+
+              <!-- GitHub -->
+              <a
+                href="https://github.com/ayushsaini781808-lab"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="channel-row"
+              >
+                <div class="channel-icon">&lt;/&gt;</div>
+                <div class="channel-text">
+                  <span class="channel-label">GITHUB REPOSITORIES</span>
+                  <span class="channel-value">github.com/ayushsaini781808-lab</span>
+                </div>
+              </a>
+
+              <!-- Phone -->
+              <a href="tel:+917818080863" class="channel-row">
+                <div class="channel-icon">&#9742;</div>
+                <div class="channel-text">
+                  <span class="channel-label">PHONE NUMBER</span>
+                  <span class="channel-value">+91 7818080863</span>
+                </div>
+              </a>
+
+              <!-- Location -->
+              <div class="channel-row static-row">
+                <div class="channel-icon">&#128205;</div>
+                <div class="channel-text">
+                  <span class="channel-label">LOCATION</span>
+                  <span class="channel-value">Saharanpur &amp; Ghaziabad, UP, India</span>
+                </div>
+              </div>
+
+              <!-- Quick Copy Button -->
+              <div class="copy-action-row">
+                <button
+                  type="button"
+                  class="btn btn-outline copy-email-btn"
+                  id="copyEmailBtn"
+                  data-email="ayushsaini781808@gmail.com"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  <span>Copy Email to Clipboard</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Terminal / Laptop Display Showcase (Matching Reference Mockup) -->
+            <div class="contact-mockup-area">
+              <div class="dev-mockup-laptop">
+                <div class="laptop-screen-bezel">
+                  <div class="mockup-top-bar">
+                    <div class="mockup-dots"><span></span><span></span><span></span></div>
+                    <span class="mockup-tab-title">ayush@abes-sde: ~</span>
+                  </div>
+                  <div class="mockup-cli-body">
+                    <p class="cli-line"><span class="cli-prompt">$</span> agy connect --dev "Ayush Saini"</p>
+                    <p class="cli-response text-crimson">&#10003; Developer profile loaded</p>
+                    <p class="cli-line"><span class="cli-prompt">$</span> cat stack.json</p>
+                    <pre class="cli-code">{
+  "status": "Ready to Build",
+  "dsa_solved": 900,
+  "cgpa": 8.2,
+  "internship": "Thiranex",
+  "open_to": "SDE / Frontend"
+}</pre>
+                    <p class="cli-line"><span class="cli-prompt">$</span> ping -c 1 ayush.dev</p>
+                    <p class="cli-response text-green">64 bytes: time=1.2ms &bull; 0% loss</p>
+                    <p class="cli-line"><span class="cli-prompt">$</span> <span class="cli-cursor">_</span></p>
+                  </div>
+                </div>
+                <div class="laptop-stand"></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- ═══════════════ SITE FOOTER ═══════════════ -->
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <span class="footer-brand">
-        <span class="brand-bracket">{</span> AS <span class="brand-bracket">}</span>
-      </span>
-      <p>&copy; 2026 Ayush Saini &bull; Built with ☕ and code</p>
+    <div class="container footer-container">
+      <div class="footer-left">
+        <span class="footer-logo">[AS].DEV</span>
+        <span class="footer-sep">&bull;</span>
+        <span>&copy; 2026 Ayush Saini. All Rights Reserved.</span>
+      </div>
+
       <div class="footer-links">
-        <a href="https://www.linkedin.com/in/ayushsainiii" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.linkedin.com/in/ayushsainiii/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="https://github.com/ayushsaini781808-lab" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://ayushsaini781808-lab.github.io/PORTFOLIO/" target="_blank" rel="noopener noreferrer">Portfolio v1</a>
+        <a href="https://ayushsaini781808-lab.github.io/PORTFOLIO/" target="_blank" rel="noopener noreferrer">GitHub Pages</a>
+        <a href="#hero">Back to Top &uarr;</a>
       </div>
     </div>
   </footer>
 
-  <!-- Toast -->
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <!-- Toast Notification -->
+  <div class="toast-popup" id="toastPopup" role="status" aria-live="polite"></div>
 
   <script src="script.js"></script>
 </body>

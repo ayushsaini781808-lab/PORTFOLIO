@@ -1,178 +1,175 @@
-/* ═══════════════ SCRIPT.JS ═══════════════ */
+/* ═══════════════════════════════════════════════════════════════
+   AYUSH SAINI — CRIMSION NOIR EDITORIAL PORTFOLIO JAVASCRIPT
+   ═══════════════════════════════════════════════════════════════ */
 
-// ─── Navbar scroll & mobile toggle ───
-const navbar = document.getElementById('navbar');
-const navToggle = document.getElementById('navToggle');
-const navLinks = document.getElementById('navLinks');
+document.addEventListener('DOMContentLoaded', () => {
+  // ─── 1. NAVBAR SCROLL EFFECT & MOBILE MENU ───
+  const navbar = document.getElementById('navbar');
+  const menuBtn = document.getElementById('menuBtn');
+  const navMenu = document.getElementById('navMenu');
+  const navLinks = document.querySelectorAll('.nav-link');
 
-window.addEventListener('scroll', () => {
-  navbar.classList.toggle('scrolled', window.scrollY > 30);
-});
-
-if (navToggle && navLinks) {
-  navToggle.addEventListener('click', () => {
-    const open = navLinks.classList.toggle('open');
-    navToggle.setAttribute('aria-expanded', String(open));
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 30) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
   });
-  navLinks.querySelectorAll('a').forEach(a =>
-    a.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      navToggle.setAttribute('aria-expanded', 'false');
-    })
-  );
-}
 
-// ─── Typing animation ───
-const typingEl = document.getElementById('typingText');
-const words = ['Ayush Saini', 'a Developer', 'a Problem Solver', 'a Builder'];
-let wordIdx = 0, charIdx = 0, deleting = false;
+  if (menuBtn && navMenu) {
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navMenu.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+    });
 
-function typeLoop() {
-  const word = words[wordIdx];
-  if (!deleting) {
-    typingEl.textContent = word.slice(0, ++charIdx);
-    if (charIdx === word.length) {
-      setTimeout(() => { deleting = true; typeLoop(); }, 1800);
-      return;
-    }
-  } else {
-    typingEl.textContent = word.slice(0, --charIdx);
-    if (charIdx === 0) {
-      deleting = false;
-      wordIdx = (wordIdx + 1) % words.length;
-    }
-  }
-  setTimeout(typeLoop, deleting ? 40 : 90);
-}
-typeLoop();
-
-// ─── Particle canvas (bokeh dots matching reference) ───
-const canvas = document.getElementById('particleCanvas');
-if (canvas) {
-  const ctx = canvas.getContext('2d');
-  const palette = ['#00ff88', '#ff6b35', '#3b82f6', '#fbbf24', '#a855f7'];
-  let particles = [];
-  let W, H;
-
-  function resize() {
-    W = canvas.width = canvas.offsetWidth;
-    H = canvas.height = canvas.offsetHeight;
-    const count = Math.min(90, Math.max(40, Math.floor((W * H) / 12000)));
-    particles = Array.from({ length: count }, () => ({
-      x: Math.random() * W,
-      y: Math.random() * H,
-      r: Math.random() * 2.4 + 1,
-      vx: (Math.random() - 0.5) * 0.28,
-      vy: (Math.random() - 0.5) * 0.28,
-      a: Math.random() * 0.55 + 0.2,
-      c: palette[Math.floor(Math.random() * palette.length)],
-    }));
+    navLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
   }
 
-  function draw() {
-    ctx.clearRect(0, 0, W, H);
-    for (const p of particles) {
-      p.x += p.vx; p.y += p.vy;
-      if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
-      if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = p.c;
-      ctx.globalAlpha = p.a;
-      ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-    requestAnimationFrame(draw);
-  }
+  // ─── 2. ACTIVE SECTION HIGHLIGHT ON SCROLL ───
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    const scrollPos = window.scrollY + 140;
 
-  resize(); draw();
-  window.addEventListener('resize', resize);
-}
+    sections.forEach((section) => {
+      const top = section.offsetTop;
+      const height = section.offsetHeight;
+      const id = section.getAttribute('id');
 
-// ─── Skill bars animate on scroll ───
-const skillBars = document.querySelectorAll('.sb-fill');
-const observerOptions = { threshold: 0.3 };
-
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.style.width = e.target.style.width; // trigger reflow
-      observer.unobserve(e.target);
-    }
-  });
-}, observerOptions);
-
-skillBars.forEach(bar => {
-  const w = bar.style.width;
-  bar.style.width = '0';
-  const obs = new IntersectionObserver((entries) => {
-    if (entries[0].isIntersecting) {
-      bar.style.width = w;
-      obs.unobserve(bar);
-    }
-  }, { threshold: 0.2 });
-  obs.observe(bar);
-});
-
-// ─── Fade-in on scroll ───
-const fadeEls = document.querySelectorAll('.tl-item, .project-card, .ach-stat-card, .cert-item, .skill-group');
-const fadeObs = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.style.opacity = '1';
-      e.target.style.transform = 'translateY(0)';
-      fadeObs.unobserve(e.target);
-    }
-  });
-}, { threshold: 0.15 });
-
-fadeEls.forEach(el => {
-  el.style.opacity = '0';
-  el.style.transform = 'translateY(18px)';
-  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-  fadeObs.observe(el);
-});
-
-// ─── Copy email & toast ───
-const copyBtn = document.getElementById('copyEmailBtn');
-const toast = document.getElementById('toast');
-let toastTimer;
-
-function showToast(msg) {
-  if (!toast) return;
-  toast.textContent = msg;
-  toast.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
-}
-
-if (copyBtn) {
-  copyBtn.addEventListener('click', async () => {
-    const email = copyBtn.dataset.email;
-    try {
-      await navigator.clipboard.writeText(email);
-      showToast('✓ Copied ' + email);
-    } catch {
-      showToast('Email: ' + email);
-    }
-  });
-}
-
-// ─── Active nav link highlight on scroll ───
-const sections = document.querySelectorAll('section[id]');
-window.addEventListener('scroll', () => {
-  const scrollY = window.scrollY + 100;
-  sections.forEach(section => {
-    const top = section.offsetTop;
-    const height = section.offsetHeight;
-    const id = section.getAttribute('id');
-    const link = document.querySelector('.nav-links a[href="#' + id + '"]');
-    if (link) {
-      if (scrollY >= top && scrollY < top + height) {
-        link.style.color = '#00ff88';
-      } else {
-        link.style.color = '';
+      if (scrollPos >= top && scrollPos < top + height) {
+        navLinks.forEach((link) => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === `#${id}`) {
+            link.classList.add('active');
+          }
+        });
       }
-    }
+    });
   });
+
+  // ─── 3. ATMOSPHERIC CRIMSON AMBIENT PARTICLES (CANVAS) ───
+  const canvas = document.getElementById('ambientCanvas');
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    let width = 0;
+    let height = 0;
+    let particles = [];
+
+    // Subtle Crimson & Warm Noir Embers
+    const colors = [
+      'rgba(229, 9, 20, 0.45)',
+      'rgba(255, 42, 56, 0.35)',
+      'rgba(251, 191, 36, 0.25)',
+      'rgba(180, 10, 20, 0.25)',
+      'rgba(255, 255, 255, 0.15)',
+    ];
+
+    function resizeCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      initParticles();
+    }
+
+    function initParticles() {
+      const count = Math.min(65, Math.max(30, Math.floor((width * height) / 22000)));
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        radius: Math.random() * 2.2 + 0.8,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: (Math.random() - 0.5) * 0.25 - 0.15, // Gentle upward draft
+        color: colors[Math.floor(Math.random() * colors.length)],
+        alpha: Math.random() * 0.6 + 0.2,
+      }));
+    }
+
+    function renderParticles() {
+      ctx.clearRect(0, 0, width, height);
+
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0) p.x = width;
+        if (p.x > width) p.x = 0;
+        if (p.y < 0) p.y = height;
+        if (p.y > height) p.y = 0;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = p.alpha;
+        ctx.fill();
+      }
+
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(renderParticles);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    renderParticles();
+  }
+
+  // ─── 4. COPY EMAIL TO CLIPBOARD WITH TOAST ───
+  const copyBtn = document.getElementById('copyEmailBtn');
+  const toast = document.getElementById('toastPopup');
+  let toastTimer = null;
+
+  function showToast(message) {
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.remove('show');
+    }, 2800);
+  }
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      const email = copyBtn.dataset.email || 'ayushsaini781808@gmail.com';
+      try {
+        await navigator.clipboard.writeText(email);
+        showToast(`✓ Copied ${email} to clipboard!`);
+      } catch (err) {
+        showToast(`Email: ${email}`);
+      }
+    });
+  }
+
+  // ─── 5. INTERSECTION OBSERVER FOR FADE-IN ENTRANCES ───
+  const animatedElements = document.querySelectorAll(
+    '.project-box, .bento-card, .exp-card, .credential-item, .strip-item'
+  );
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: '0px 0px -40px 0px',
+      }
+    );
+
+    animatedElements.forEach((el) => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(24px)';
+      el.style.transition = 'opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
+      observer.observe(el);
+    });
+  }
 });
