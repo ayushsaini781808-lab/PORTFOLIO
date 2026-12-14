@@ -1,9 +1,0 @@
-{
-  "name": "ayush-saini-portfolio",
-  "version": "1.0.0",
-  "private": true,
-  "description": "Portfolio with a 66,000-dot WebGL portrait hero. Static site, no build step.",
-  "scripts": {
-    "start": "npx --yes serve ."
-  }
-}
